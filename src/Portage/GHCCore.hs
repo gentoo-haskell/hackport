@@ -50,7 +50,7 @@ ghcs =
     , ghc982, ghc983, ghc984
     , ghc9101
     , ghc9121, ghc9122, ghc9123
-    , ghc9141
+    , ghc9141, ghc9142
     ]
 
 -- | Maybe determine the appropriate 'Cabal.Version' of the @Cabal@ package
@@ -86,6 +86,7 @@ cabalFromGHC ver = lookup ver table
           , ([9,12,2], Cabal.mkVersion [3,14,1,1]) -- bumped via BUMP_LIBRARIES
           , ([9,12,3], Cabal.mkVersion [3,14,2,0])
           , ([9,14,1], Cabal.mkVersion [3,16,0,0])
+          , ([9,14,2], Cabal.mkVersion [3,16,1,0])
           ]
 
 platform :: Platform
@@ -237,6 +238,9 @@ mkInfoIndex
   -> (DC.CompilerInfo, InstalledPackageIndex)
 mkInfoIndex ghcVer pids = (ghc ghcVer, mkIndex ghcVer pids)
 
+ghc9142 :: (DC.CompilerInfo, InstalledPackageIndex)
+ghc9142 = mkInfoIndex [9,14,2] ghc9142_pkgs
+
 ghc9141 :: (DC.CompilerInfo, InstalledPackageIndex)
 ghc9141 = mkInfoIndex [9,14,1] ghc9141_pkgs
 
@@ -321,6 +325,47 @@ ghc902 = mkInfoIndex [9,0,2] ghc902_pkgs
 --  * https://flora.pm/packages/%40hackage/ghc/9.0.2/dependencies
 --  * https://gitlab.haskell.org/ghc/ghc/-/wikis/commentary/libraries/version-history
 --  * @./scripts/scan-ghc-library-versions.hs@ in the gentoo-haskell tree
+ghc9142_pkgs :: [Cabal.PackageIdentifier]
+ghc9142_pkgs =
+  [ p "Cabal-syntax" [3,16,1,0]
+  , p "Cabal" [3,16,1,0]
+  , p "array" [0,5,8,0]
+  , p "base" [4,22,1,0]
+  , p "binary" [0,8,9,3]
+  , p "bytestring" [0,12,2,0]
+  , p "containers" [0,8,1]
+  , p "deepseq" [1,5,2,0]
+  , p "directory" [1,3,11,0]
+  , p "exceptions" [0,10,12]
+  , p "file-io" [0,1,6]
+  , p "filepath" [1,5,5,0]
+  , p "ghc-bignum" [1,4]
+  , p "ghc-compact" [0,1,0,0]
+  , p "ghc-prim" [0,13,1]
+  , p "ghc-platform" [0,1,0,0]
+  , p "ghc-toolchain" [0,1,0,0]
+  , p "haddock-api" [2,33,1]
+  , p "haddock-library" [1,11,0]
+  , p "haskeline" [0,8,5,0]
+  , p "hpc" [0,7,0,2]
+  , p "integer-gmp" [1,1]
+  , p "mtl" [2,3,1]
+  , p "os-string" [2,0,10]
+  , p "parsec" [3,1,18,0]
+  , p "pretty" [1,1,3,6]
+  , p "process" [1,6,30,0]
+  , p "rts" [1,0,3]
+  , p "semaphore-compat" [2,0,1]
+  , p "stm" [2,5,3,1]
+  , p "template-haskell" [2,24,0,0]
+  , p "terminfo" [0,4,1,7]
+  , p "text" [2,1,4]
+  , p "time" [1,15]
+  , p "transformers" [0,6,3,0]
+  , p "unix" [2,8,8,0]
+  , p "xhtml" [3000,2,2,1]
+  ]
+
 ghc9141_pkgs :: [Cabal.PackageIdentifier]
 ghc9141_pkgs =
   [ p "Cabal-syntax" [3,16,0,0]
